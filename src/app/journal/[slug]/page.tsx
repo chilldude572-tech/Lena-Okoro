@@ -32,8 +32,8 @@ export default function PostPage({ params }: Props) {
 
   return (
     <>
-      <PageHero eyebrow={post.category} title={post.title} crumbs={[{ label: "Journal", href: "/journal" }, { label: post.category }]}>
-        <p className="mt-8 text-sm text-ink-soft">
+      <PageHero tone="blush" eyebrow={post.category} title={post.title} crumbs={[{ label: "Journal", href: "/journal" }, { label: post.category }]}>
+        <p className="mt-8 text-sm opacity-70">
           By {site.name} <span className="mx-2">·</span> {formatDate(post.date)} <span className="mx-2">·</span> {post.readTime}
         </p>
       </PageHero>
@@ -76,7 +76,7 @@ export default function PostPage({ params }: Props) {
         </div>
       </section>
       <Newsletter />
-      <CtaBand />
+      <CtaBand tone="ink" />
     </>
   );
 }

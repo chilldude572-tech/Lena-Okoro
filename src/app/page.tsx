@@ -1,25 +1,21 @@
 import { Hero } from "@/components/Hero";
-import { Press } from "@/components/Press";
+import { WordBand } from "@/components/WordBand";
 import { About } from "@/components/About";
 import { Services } from "@/components/Services";
-import { Approach } from "@/components/Approach";
+import { TestimonialSlider } from "@/components/TestimonialSlider";
 import { JournalPreview } from "@/components/JournalPreview";
-import { Testimonials } from "@/components/Testimonials";
-import { Newsletter } from "@/components/Newsletter";
-import { Contact } from "@/components/Contact";
+import { CtaBand } from "@/components/CtaBand";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Press />
+      <WordBand />
       <About />
       <Services />
-      <Approach />
+      <TestimonialSlider />
       <JournalPreview />
-      <Testimonials />
-      <Newsletter />
-      <Contact />
+      <CtaBand tone="clay" title="Let us find your clear point of view." />
     </>
   );
 }

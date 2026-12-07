@@ -44,7 +44,7 @@ src/
     resources/            free tools
     contact/              form, details, FAQ
     sitemap.ts, robots.ts, not-found.tsx
-  components/   Header (mega menu), Footer, PageHero, section components, Reveal
+  components/   Header (menu), Footer, PageHero (colour tones), sliders, marquees, Reveal
   data/         content.ts, the single source of truth
   lib/          whatsapp.ts, link builder
 ```

@@ -264,7 +264,7 @@ export const resources = {
   items: [
     { title: "The Point of View Worksheet", format: "PDF, 6 pages", tone: "clay", description: "A guided worksheet for finding and testing your central idea.", inside: ["Six reflection prompts", "A one-sentence position template", "A filter for future content"] },
     { title: "Ninety-Day Content Calendar", format: "Spreadsheet template", tone: "ink", description: "A realistic planner built around a minimum and a stretch goal.", inside: ["Monthly theme planner", "Weekly rhythm tracker", "A review page for each month"] },
-    { title: "The Burnout-Proof Weekly Rhythm", format: "PDF checklist", tone: "sand", description: "A short routine for thinking, drafting and resting on a schedule.", inside: ["A sample week for three energy levels", "Warning signs to watch for", "A reset routine"] },
+    { title: "The Burnout-Proof Weekly Rhythm", format: "PDF checklist", tone: "sage", description: "A short routine for thinking, drafting and resting on a schedule.", inside: ["A sample week for three energy levels", "Warning signs to watch for", "A reset routine"] },
   ],
 } as const;
 
@@ -279,6 +279,10 @@ export const contact = {
   text: "Tell me a little about where you are and what you would like to change. I reply personally, usually within one working day.",
   note: "No obligation. If I am not the right fit, I will say so and point you to someone who is.",
 } as const;
+
+export const marquee = ["Clarity", "Voice", "Rhythm", "Craft", "Restraint"] as const;
+
+export const heroSeal = "Clarity · Voice · Rhythm · Craft · ";
 
 /* ---- Derived: do not edit ---- */
 

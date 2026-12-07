@@ -3,32 +3,26 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion, useScroll } from "framer-motion";
 import { ChevronDown, Menu, MessageCircle, X } from "lucide-react";
 import { nav, site } from "@/data/content";
 import { whatsappLink } from "@/lib/whatsapp";
 
 export function Header() {
   const pathname = usePathname();
+  const { scrollYProgress } = useScroll();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [expanded, setExpanded] = useState<string | null>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => setOpen(false), [pathname]);
+    setOpen(false);
+    setExpanded(null);
+  }, [pathname]);
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled || open ? "border-b border-sand-line bg-sand/90 backdrop-blur-md" : "border-b border-transparent"
-      }`}
-    >
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-sand-line bg-sand/90 backdrop-blur-md">
       <div className="container-page flex h-20 items-center justify-between">
         <Link href="/" className="font-serif text-2xl font-medium tracking-tight" aria-label={`${site.name}, home`}>
           {site.name}
@@ -40,9 +34,7 @@ export function Header() {
               <Link
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className={`inline-flex items-center gap-1 py-2 text-sm transition-colors hover:text-ink ${
-                  isActive(item.href) ? "text-ink" : "text-ink-soft"
-                }`}
+                className={`inline-flex items-center gap-1 py-2 text-sm transition-colors hover:text-ink ${isActive(item.href) ? "text-ink" : "text-ink-soft"}`}
               >
                 {item.label}
                 {"children" in item && <ChevronDown size={14} aria-hidden className="transition-transform group-hover:rotate-180" />}
@@ -92,24 +84,48 @@ export function Header() {
 
       {open && (
         <nav id="mobile-nav" aria-label="Mobile" className="container-page max-h-[calc(100dvh-5rem)] overflow-y-auto pb-8 lg:hidden">
-          {nav.map((item) => (
-            <div key={item.href} className="border-t border-sand-line py-4">
-              <Link href={item.href} className="font-serif text-2xl">
-                {item.label}
-              </Link>
-              {"children" in item && (
-                <ul className="mt-3 space-y-2.5 pl-4">
-                  {item.children.map((c) => (
-                    <li key={c.href}>
-                      <Link href={c.href} className="text-sm text-ink-soft">
-                        {c.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ))}
+          {nav.map((item) => {
+            const isOpen = expanded === item.label;
+            return (
+              <div key={item.href} className="border-t border-sand-line">
+                {"children" in item ? (
+                  <>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setExpanded(isOpen ? null : item.label)}
+                      className="flex w-full items-center justify-between py-5 font-serif text-2xl"
+                    >
+                      {item.label}
+                      <ChevronDown size={20} aria-hidden className={`transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.ul
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden pl-4"
+                        >
+                          {item.children.map((c) => (
+                            <li key={c.href}>
+                              <Link href={c.href} className="block py-2.5 text-ink-soft">{c.label}</Link>
+                            </li>
+                          ))}
+                          <li>
+                            <Link href={item.href} className="block pb-5 pt-2 text-sm text-clay-dark">View all {item.label.toLowerCase()}</Link>
+                          </li>
+                        </motion.ul>
+                      )}
+                    </AnimatePresence>
+                  </>
+                ) : (
+                  <Link href={item.href} className="block py-5 font-serif text-2xl">{item.label}</Link>
+                )}
+              </div>
+            );
+          })}
           <a
             href={whatsappLink()}
             target="_blank"
@@ -120,6 +136,8 @@ export function Header() {
           </a>
         </nav>
       )}
+
+      <motion.div aria-hidden style={{ scaleX: scrollYProgress }} className="absolute -bottom-px left-0 h-0.5 w-full origin-left bg-clay" />
     </header>
   );
 }

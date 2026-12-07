@@ -8,15 +8,15 @@ import { resources, site } from "@/data/content";
 export const metadata: Metadata = { title: resources.title, description: resources.lead };
 
 const tones = {
-  clay: "bg-clay text-sand",
+  clay: "bg-clay-dark text-sand",
   ink: "bg-ink text-sand",
-  sand: "bg-sand-deep text-ink border border-sand-line",
+  sage: "bg-sage-pale text-ink",
 } as const;
 
 export default function ResourcesPage() {
   return (
     <>
-      <PageHero eyebrow="Resources" title="Tools I use with clients, free to request." lead={resources.lead} crumbs={[{ label: "Resources" }]} />
+      <PageHero tone="clay" eyebrow="Resources" title="Tools I use with clients, free to request." lead={resources.lead} crumbs={[{ label: "Resources" }]} />
       <section className="section-y">
         <div className="container-page grid gap-x-10 gap-y-16 md:grid-cols-3">
           {resources.items.map((r, i) => (

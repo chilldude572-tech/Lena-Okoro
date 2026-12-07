@@ -28,12 +28,13 @@ export default function ServicePage({ params }: Props) {
   return (
     <>
       <PageHero
+        tone="sage"
         eyebrow="Work"
         title={service.title}
         lead={service.description}
         crumbs={[{ label: "Work", href: "/work" }, { label: service.title }]}
       >
-        <p className="mt-8 inline-flex items-center gap-2 text-sm text-ink-soft">
+        <p className="mt-8 inline-flex items-center gap-2 text-sm opacity-70">
           <Clock size={14} aria-hidden /> {service.duration}
         </p>
       </PageHero>
@@ -82,7 +83,7 @@ export default function ServicePage({ params }: Props) {
           </div>
 
           <aside className="lg:col-span-5">
-            <div className="bg-sand-deep p-8 sm:p-10 lg:sticky lg:top-28">
+            <div className="bg-sage-pale p-8 sm:p-10 lg:sticky lg:top-28">
               <p className="text-xs uppercase tracking-eyebrow text-ink-soft">Investment</p>
               <p className="mt-2 font-serif text-5xl">{service.price}</p>
               <p className="mt-1 text-sm text-ink-soft">{service.duration}</p>
@@ -110,7 +111,7 @@ export default function ServicePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="section-y border-t border-sand-line bg-sand-deep/60">
+      <section className="section-y bg-blush/50">
         <div className="container-page">
           <h2 className="heading text-3xl sm:text-4xl">Other ways to work together</h2>
           <div className="mt-10 grid gap-10 md:grid-cols-2">
@@ -133,7 +134,7 @@ export default function ServicePage({ params }: Props) {
           <div className="lg:col-span-8"><Faq /></div>
         </div>
       </section>
-      <CtaBand />
+      <CtaBand tone="forest" />
     </>
   );
 }

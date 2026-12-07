@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Contact", description: contact.text 
 export default function ContactPage() {
   return (
     <>
-      <PageHero eyebrow={contact.eyebrow} title={contact.title} lead={contact.text} crumbs={[{ label: "Contact" }]} />
+      <PageHero tone="forest" eyebrow={contact.eyebrow} title={contact.title} lead={contact.text} crumbs={[{ label: "Contact" }]} />
       <section className="section-y">
         <div className="container-page grid gap-16 lg:grid-cols-12 lg:gap-24">
           <Reveal className="lg:col-span-7">
@@ -53,7 +53,7 @@ export default function ContactPage() {
           </Reveal>
         </div>
       </section>
-      <section className="section-y border-t border-sand-line bg-sand-deep/60">
+      <section className="section-y bg-blush/50">
         <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-20">
           <h2 className="heading text-4xl sm:text-5xl lg:col-span-4">Common questions</h2>
           <div className="lg:col-span-8"><Faq /></div>

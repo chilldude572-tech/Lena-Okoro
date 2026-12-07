@@ -11,7 +11,7 @@ export default function JournalPage() {
   const [featured, ...rest] = journal.posts;
   return (
     <>
-      <PageHero eyebrow="Journal" title="Essays on saying what you mean." lead={journal.lead} crumbs={[{ label: "Journal" }]} />
+      <PageHero tone="ink" eyebrow="Journal" title="Essays on saying what you mean." lead={journal.lead} crumbs={[{ label: "Journal" }]} />
       <section className="section-y">
         <div className="container-page">
           <Reveal>

@@ -4,7 +4,9 @@ import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
 import { Press } from "@/components/Press";
 import { Approach } from "@/components/Approach";
-import { Testimonials } from "@/components/Testimonials";
+import { TestimonialSlider } from "@/components/TestimonialSlider";
+import { PhotoStrip } from "@/components/PhotoStrip";
+import { CountUp } from "@/components/CountUp";
 import { CtaBand } from "@/components/CtaBand";
 import { about, aboutPage, images } from "@/data/content";
 
@@ -13,7 +15,7 @@ export const metadata: Metadata = { title: "About", description: aboutPage.lead 
 export default function AboutPage() {
   return (
     <>
-      <PageHero eyebrow="About" title={aboutPage.title} lead={aboutPage.lead} crumbs={[{ label: "About" }]} />
+      <PageHero tone="blush" eyebrow="About" title={aboutPage.title} lead={aboutPage.lead} crumbs={[{ label: "About" }]} />
 
       <section className="section-y">
         <div className="container-page grid gap-16 lg:grid-cols-12 lg:gap-20">
@@ -30,7 +32,7 @@ export default function AboutPage() {
               <dl className="grid gap-8 border-t border-sand-line pt-10 sm:grid-cols-3">
                 {about.facts.map((f) => (
                   <div key={f.label}>
-                    <dt className="font-serif text-4xl text-ink">{f.value}</dt>
+                    <dt className="font-serif text-4xl text-ink"><CountUp value={f.value} /></dt>
                     <dd className="mt-1 text-sm">{f.label}</dd>
                   </div>
                 ))}
@@ -40,7 +42,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section-y border-t border-sand-line bg-sand-deep/60">
+      <section className="section-y bg-sage-pale">
         <div className="container-page grid gap-14 lg:grid-cols-12 lg:gap-20">
           <Reveal className="lg:col-span-4">
             <p className="eyebrow">Path</p>
@@ -76,10 +78,11 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <PhotoStrip />
       <Press />
       <Approach />
-      <Testimonials />
-      <CtaBand />
+      <TestimonialSlider />
+      <CtaBand tone="clay" />
     </>
   );
 }

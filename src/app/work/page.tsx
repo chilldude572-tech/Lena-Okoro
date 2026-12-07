@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Work", description: services.intro }
 export default function WorkPage() {
   return (
     <>
-      <PageHero eyebrow="Work" title="Three engagements, each with a clear outcome." lead={services.intro} crumbs={[{ label: "Work" }]} />
+      <PageHero tone="sage" eyebrow="Work" title="Three engagements, each with a clear outcome." lead={services.intro} crumbs={[{ label: "Work" }]} />
 
       <section className="section-y">
         <div className="container-page">
@@ -48,7 +48,7 @@ export default function WorkPage() {
 
       <Approach />
 
-      <section className="section-y">
+      <section className="section-y bg-blush/50">
         <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-20">
           <Reveal className="lg:col-span-4">
             <p className="eyebrow">Questions</p>
@@ -57,7 +57,7 @@ export default function WorkPage() {
           <div className="lg:col-span-8"><Faq /></div>
         </div>
       </section>
-      <CtaBand />
+      <CtaBand tone="forest" />
     </>
   );
 }
