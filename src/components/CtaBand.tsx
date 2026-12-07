@@ -3,7 +3,7 @@ import { MessageCircle } from "lucide-react";
 import { whatsappLink } from "@/lib/whatsapp";
 import { Reveal } from "./Reveal";
 
-const tones = { ink: "bg-ink", clay: "bg-clay-dark", forest: "bg-sage-deep" } as const;
+const tones = { ink: "bg-ink", forest: "bg-sage-deep" } as const;
 
 type CtaBandProps = { title?: string; text?: string; tone?: keyof typeof tones };
 

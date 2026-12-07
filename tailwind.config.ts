@@ -8,7 +8,7 @@ const config: Config = {
         sand: { DEFAULT: "#f7f4ef", deep: "#ede7dd", line: "#d9d1c4" },
         ink: { DEFAULT: "#1f1c19", soft: "#6b645c" },
         clay: { DEFAULT: "#b07d5a", dark: "#8f6143" },
-        sage: { DEFAULT: "#7d8a6c", pale: "#dfe4d4", deep: "#2f3b2f" },
+        sage: { DEFAULT: "#7d8a6c", pale: "#dfe4d4", mid: "#cdd5bd", deep: "#2f3b2f" },
         blush: { DEFAULT: "#ecdccf", deep: "#d9bfa9" },
       },
       fontFamily: {

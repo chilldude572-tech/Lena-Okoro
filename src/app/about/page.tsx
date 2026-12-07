@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
-import { Photo } from "@/components/Photo";
+import { OvalPortrait } from "@/components/OvalPortrait";
 import { Reveal } from "@/components/Reveal";
 import { Press } from "@/components/Press";
 import { Approach } from "@/components/Approach";
@@ -20,7 +20,7 @@ export default function AboutPage() {
       <section className="section-y">
         <div className="container-page grid gap-16 lg:grid-cols-12 lg:gap-20">
           <Reveal className="lg:col-span-5">
-            <Photo src={images.portraitAlt.src} alt={images.portraitAlt.alt} className="aspect-[4/5] lg:sticky lg:top-28" sizes="(min-width: 1024px) 460px, 100vw" />
+            <div className="lg:sticky lg:top-28"><OvalPortrait src={images.portrait.src} alt={images.portrait.alt} /></div>
           </Reveal>
           <div className="space-y-6 text-lg text-ink-soft lg:col-span-7">
             {aboutPage.story.map((p, i) => (
@@ -82,7 +82,7 @@ export default function AboutPage() {
       <Press />
       <Approach />
       <TestimonialSlider />
-      <CtaBand tone="clay" />
+      <CtaBand tone="forest" />
     </>
   );
 }

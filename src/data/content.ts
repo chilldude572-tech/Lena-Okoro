@@ -29,8 +29,7 @@ export const site = {
 } as const;
 
 export const images = {
-  portrait: { src: photo("1494790108377-be9c29b29330", 1200), alt: "Portrait of Lena Okoro" },
-  portraitAlt: { src: photo("1438761681033-6461ffad8d80", 1200), alt: "Lena Okoro smiling, looking away from the camera" },
+  portrait: { src: photo("1573496359142-b8d87734a5a2", 1200), alt: "Portrait of Lena Okoro" },
   workspace: { src: photo("1499750310107-5fef28a66643"), alt: "A quiet desk with a notebook, laptop and coffee" },
   writing: { src: photo("1455390582262-044cdead277a"), alt: "Hands writing in a notebook beside a cup of coffee" },
   session: { src: photo("1522202176988-66273c2fd55f"), alt: "Two people in conversation over laptops" },
@@ -53,7 +52,7 @@ export const press = {
 } as const;
 
 export const about = {
-  eyebrow: "About",
+  eyebrow: "Meet Lena",
   title: "Nine years of helping people say the true thing, simply.",
   paragraphs: [
     "I spent the first part of my career as an editor and brand strategist, shaping how companies speak. I learned that most communication problems are thinking problems: the message is not yet clear, so the content cannot be.",
@@ -262,7 +261,7 @@ export const resources = {
   title: "Resources",
   lead: "Practical tools I use with clients, free to request.",
   items: [
-    { title: "The Point of View Worksheet", format: "PDF, 6 pages", tone: "clay", description: "A guided worksheet for finding and testing your central idea.", inside: ["Six reflection prompts", "A one-sentence position template", "A filter for future content"] },
+    { title: "The Point of View Worksheet", format: "PDF, 6 pages", tone: "forest", description: "A guided worksheet for finding and testing your central idea.", inside: ["Six reflection prompts", "A one-sentence position template", "A filter for future content"] },
     { title: "Ninety-Day Content Calendar", format: "Spreadsheet template", tone: "ink", description: "A realistic planner built around a minimum and a stretch goal.", inside: ["Monthly theme planner", "Weekly rhythm tracker", "A review page for each month"] },
     { title: "The Burnout-Proof Weekly Rhythm", format: "PDF checklist", tone: "sage", description: "A short routine for thinking, drafting and resting on a schedule.", inside: ["A sample week for three energy levels", "Warning signs to watch for", "A reset routine"] },
   ],
@@ -279,10 +278,6 @@ export const contact = {
   text: "Tell me a little about where you are and what you would like to change. I reply personally, usually within one working day.",
   note: "No obligation. If I am not the right fit, I will say so and point you to someone who is.",
 } as const;
-
-export const marquee = ["Clarity", "Voice", "Rhythm", "Craft", "Restraint"] as const;
-
-export const heroSeal = "Clarity · Voice · Rhythm · Craft · ";
 
 /* ---- Derived: do not edit ---- */
 
