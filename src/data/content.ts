@@ -29,7 +29,7 @@ export const site = {
 } as const;
 
 export const images = {
-  portrait: { src: photo("1573496359142-b8d87734a5a2", 1200), alt: "Portrait of Lena Okoro" },
+  portrait: { src: photo("1598956066123-a6f006500ca4", 1200), alt: "Portrait of Lena Okoro" },
   workspace: { src: photo("1499750310107-5fef28a66643"), alt: "A quiet desk with a notebook, laptop and coffee" },
   writing: { src: photo("1455390582262-044cdead277a"), alt: "Hands writing in a notebook beside a cup of coffee" },
   session: { src: photo("1522202176988-66273c2fd55f"), alt: "Two people in conversation over laptops" },

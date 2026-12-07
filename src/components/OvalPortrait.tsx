@@ -26,7 +26,7 @@ export function OvalPortrait({ src, alt, priority }: OvalPortraitProps) {
         transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
       >
         <motion.div style={{ y: shift }} className="absolute -inset-[9%]">
-          <Image src={src} alt={alt} fill priority={priority} sizes="(min-width: 640px) 384px, 304px" className="object-cover object-top" />
+          <Image src={src} alt={alt} fill priority={priority} sizes="(min-width: 640px) 384px, 304px" className="object-cover object-center" />
         </motion.div>
       </motion.div>
       <p className="absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-sand-line bg-sand px-4 py-2 text-xs text-ink-soft shadow-[0_12px_30px_-18px_rgba(31,28,25,0.5)]">
