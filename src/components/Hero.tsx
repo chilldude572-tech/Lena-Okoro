@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowDown, MessageCircle } from "lucide-react";
 import { hero, images } from "@/data/content";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -6,7 +7,7 @@ import { Reveal } from "./Reveal";
 
 export function Hero() {
   return (
-    <section id="top" className="container-page grid items-center gap-14 pb-24 pt-36 sm:pt-44 lg:grid-cols-12 lg:gap-10 lg:pb-32">
+    <section className="container-page grid items-center gap-14 pb-24 pt-36 sm:pt-44 lg:grid-cols-12 lg:gap-10 lg:pb-32">
       <div className="lg:col-span-7">
         <Reveal>
           <p className="eyebrow">{hero.eyebrow}</p>
@@ -28,13 +29,13 @@ export function Hero() {
           >
             <MessageCircle size={18} aria-hidden /> {hero.cta}
           </a>
-          <a
+          <Link
             href={hero.secondary.href}
             className="group inline-flex items-center gap-2 border-b border-ink/30 pb-1 text-sm transition-colors hover:border-clay"
           >
             {hero.secondary.label}
             <ArrowDown size={14} className="transition-transform group-hover:translate-y-0.5" aria-hidden />
-          </a>
+          </Link>
         </Reveal>
       </div>
 

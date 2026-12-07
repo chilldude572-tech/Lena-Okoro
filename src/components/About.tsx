@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { about, images } from "@/data/content";
 import { Reveal } from "./Reveal";
@@ -27,6 +29,11 @@ export function About() {
             {about.paragraphs.map((p) => (
               <p key={p}>{p}</p>
             ))}
+          </Reveal>
+          <Reveal delay={0.15} className="mt-8">
+            <Link href="/about" className="inline-flex items-center gap-1 border-b border-ink/30 pb-1 text-sm hover:border-clay">
+              Read my story <ArrowUpRight size={14} aria-hidden />
+            </Link>
           </Reveal>
           <Reveal delay={0.2}>
             <dl className="mt-14 grid gap-8 border-t border-sand-line pt-8 sm:grid-cols-3">

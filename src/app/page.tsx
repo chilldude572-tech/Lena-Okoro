@@ -1,25 +1,25 @@
-import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
+import { Press } from "@/components/Press";
 import { About } from "@/components/About";
 import { Services } from "@/components/Services";
 import { Approach } from "@/components/Approach";
+import { JournalPreview } from "@/components/JournalPreview";
 import { Testimonials } from "@/components/Testimonials";
+import { Newsletter } from "@/components/Newsletter";
 import { Contact } from "@/components/Contact";
-import { Footer } from "@/components/Footer";
 
 export default function Home() {
   return (
     <>
-      <Header />
-      <main>
-        <Hero />
-        <About />
-        <Services />
-        <Approach />
-        <Testimonials />
-        <Contact />
-      </main>
-      <Footer />
+      <Hero />
+      <Press />
+      <About />
+      <Services />
+      <Approach />
+      <JournalPreview />
+      <Testimonials />
+      <Newsletter />
+      <Contact />
     </>
   );
 }

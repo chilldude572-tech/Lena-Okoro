@@ -1,6 +1,6 @@
+import Link from "next/link";
 import { ArrowUpRight, Check, Clock } from "lucide-react";
 import { services } from "@/data/content";
-import { whatsappLink } from "@/lib/whatsapp";
 import { Reveal } from "./Reveal";
 
 export function Services() {
@@ -15,7 +15,7 @@ export function Services() {
 
         <div className="mt-16 grid gap-x-10 gap-y-14 lg:grid-cols-3">
           {services.items.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.1}>
+            <Reveal key={s.slug} delay={i * 0.1}>
               <article className="flex h-full flex-col border-t border-ink pt-6">
                 <span className="font-serif text-sm text-clay-dark">0{i + 1}</span>
                 <h3 className="heading mt-3 text-3xl">{s.title}</h3>
@@ -36,14 +36,9 @@ export function Services() {
                     <span className="mr-1.5 font-sans text-xs uppercase tracking-eyebrow text-ink-soft">from</span>
                     {s.price}
                   </p>
-                  <a
-                    href={whatsappLink(s.message)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 border-b border-ink/30 pb-1 text-sm transition-colors hover:border-clay"
-                  >
-                    Enquire <ArrowUpRight size={14} aria-hidden />
-                  </a>
+                  <Link href={`/work/${s.slug}`} className="inline-flex items-center gap-1 border-b border-ink/30 pb-1 text-sm transition-colors hover:border-clay">
+                    Details <ArrowUpRight size={14} aria-hidden />
+                  </Link>
                 </div>
               </article>
             </Reveal>

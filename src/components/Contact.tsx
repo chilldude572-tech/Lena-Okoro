@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import { contact, site } from "@/data/content";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -16,6 +17,9 @@ export function Contact() {
           <h2 className="heading mt-5 text-5xl sm:text-6xl">{contact.title}</h2>
           <p className="mt-8 max-w-md text-ink-soft">{contact.text}</p>
           <p className="mt-4 max-w-md text-sm text-ink-soft">{contact.note}</p>
+          <Link href="/contact" className="mt-8 inline-flex items-center gap-1 border-b border-ink/30 pb-1 text-sm hover:border-clay">
+            Prefer a form? <ArrowUpRight size={14} aria-hidden />
+          </Link>
         </Reveal>
 
         <Reveal delay={0.15} className="lg:col-span-6 lg:pt-4">
